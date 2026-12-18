@@ -125,7 +125,11 @@ function bundleunpack(sourcedirs, sources)
   if errorlevel ~=0 then
     return errorlevel
   end
-  errorlevel = run(currentdir, "unzip ZhuqueFangsong-v0.212.zip")
+  if os.getenv("WINDIR") ~= nil or os.getenv("COMSPEC") ~= nil then
+    errorlevel = run(currentdir, "tar -xf ZhuqueFangsong-v0.212.zip")
+  else
+    errorlevel = run(currentdir, "unzip ZhuqueFangsong-v0.212.zip")
+  end
   if errorlevel ~=0 then
     return errorlevel
   end
