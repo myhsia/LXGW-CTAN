@@ -7,8 +7,8 @@
 --]==========================================================================]--
 module              = "lxgw-fonts"
 abbrev              = "lxgw"
-version             = "v1.530A"
-date                = "2026-10-22"
+version             = "v1.530B"
+date                = "2026-12-18"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"

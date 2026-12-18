@@ -1,7 +1,13 @@
-# Version 1.530A Released
+# Version 1.530B Released
 
-## Sync to the update in the upstream repository's TTF file
+## Package maintenance and typography fixes
 
-- This release features refinements or minor adjustments to the glyphs of over 400 Chinese characters. This includes the character "心" (xīn)—which had received significant user feedback—as well as various Simplified Chinese characters that were poorly implemented during the project's early stages. Additionally, 50 frequently used Small Seal Script (小篆) characters—sourced from the new additions in Unicode 18.0—have been incorporated into the full version of LXGW WenKai. Symbols for dice and Mahjong tiles have also been added. The ongoing process of refining glyphs remains a long-term project.
+- Bundle the upstream `LXGWNeoZhiSongPlus.ttf` asset as `LXGWNeoZhiSong.ttf` so the fontset gains complete CJK Extension A coverage with the existing TeX font mappings unchanged.
 
-- Update `LXGWZhenKaiGB` to the `Slab` Version
+- Pin every font download to a specific upstream release, verify SHA-256 checksums, and fail the build on HTTP errors or checksum mismatches.
+
+- Regenerate and compare `ctexspa-lxgw.def` during `l3build check`, keeping punctuation data in sync with the bundled fonts.
+
+- Correct the license metadata: NeoZhiSong, NeoXiHei and their screen-reading versions are licensed under the IPA Font License 1.0; the remaining fonts and runtime files are licensed under the SIL Open Font License 1.1.
+
+- Improve bold typography under upLaTeX (including the bold heiti mapping and synthetic bold on the screen-reading fonts) and LuaLaTeX (`AutoFakeBold = 4`), and correct pdfLaTeX quotation-mark spacing for proportional punctuation.

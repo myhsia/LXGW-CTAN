@@ -74,7 +74,7 @@ stable TeX filename by the optional target field of `lxgw-fetch.csv`.
 - `ctexspa-lxgw.def` is generated, not hand-maintained: change the `makespa`
   logic or regenerate it, then update the `lxgw-spa` block.
 - `checkengines = {"pdftex", "xetex", "uptex"}` in `build.lua`.
-- The upload version is `v1.530A`, date `2026-10-22`; bump in `build.lua` and
+- The upload version is `v1.530B`, date `2026-12-18`; bump in `build.lua` and
   `lxgw.dtx` together when releasing.
 - Upstream `zhmetrics-uptex` JFM/VF has a quote+punctuation overlap under
   upLaTeX for LXGW's half-width curly quotes (`”。` collapses to ~0.01em in
