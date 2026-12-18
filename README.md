@@ -20,6 +20,11 @@ listed regular and **bold** font files
 |`\fangsong`| 仿宋 | `LXGWZhuqueFangsong-Regular.ttf` | (AutoFakeBold enabled)          |
 |`\kaishu`  | 楷书 | `LXGWWenKaiGBLite-Regular.ttf`   | `LXGWZhenKaiSlabGB-Regular.ttf` |
 
+The screen-reading fonts are slightly heavier than the regular fonts. Under
+upLaTeX they are used together with a synthetic bold, while under XeLaTeX and
+LuaLaTeX the bold shapes are generated with `AutoFakeBold` at the same strength
+as `xeCJK`'s default.
+
 Issues
 ------
 
@@ -45,8 +50,12 @@ Copyright and License
 - Fonts:   Copyright (C) 2021-2026 by [LXGW](https://github.com/lxgw) and
                                       [TrionesType](https://x.com/TrionesType)
 
-This work may be distributed and/or modified under the conditions
-of the SIL Open Font License (OFL) version 1.1.
+The font files `LXGWNeoZhiSong.ttf`, `LXGWNeoZhiSongScreen.ttf`,
+`LXGWNeoXiHei.ttf`, and `LXGWNeoXiHeiScreen.ttf` are licensed under the
+[IPA Font License Agreement v1.0](https://opensource.org/license/IPA).
+
+The other font files and the runtime files of this package are distributed
+under the SIL Open Font License (OFL) version 1.1.
 The latest version of this license is in
 
     https://openfontlicense.org

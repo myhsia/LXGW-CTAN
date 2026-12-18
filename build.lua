@@ -43,7 +43,7 @@ uploadconfig = {
   email             = email,
   summary           = summary,
   description       = description,
-  license           = "ofl",
+  license           = {"ofl", "other-free"},
   ctanPath          = "/fonts/" .. module,
   home              = "",
   bugtracker        = repository .. "/issues",
@@ -66,19 +66,59 @@ function update_tag(file, content, tagname, tagdate)
 end
 
 --[================== "Hacks" to `l3build` | Do not Modify ==================]--
+local function sha256_file(path)
+  local file = io.open(path, "rb")
+  if not file then
+    return nil
+  end
+  local data = file:read("*a")
+  file:close()
+  return (require("sha2").digest256(data):gsub(".", function(c)
+    return string.format("%02x", string.byte(c))
+  end))
+end
 function download(dir, filelist)
   local file = io.open(filelist, "r")
-  if file then
-    for line in file:lines() do
-      local url = line:gsub("[%s\r\n]", "")
-      if url ~= "" then
-        local cmd = 'curl -O -L "' .. url .. '"'
-        run(dir, cmd)
+  if not file then
+    print("Cannot open download list: " .. filelist)
+    return 1
+  end
+  for line in file:lines() do
+    line = line:gsub("^%s+", ""):gsub("%s+$", "")
+    if line ~= "" and not line:match("^#") then
+      local url, expected = line:match("^([^,]+),([^,]+)$")
+      if not url then
+        file:close()
+        print("Invalid download list line: " .. line)
+        return 1
+      end
+      url = url:gsub("%s+", "")
+      expected = expected:gsub("%s+", ""):lower()
+      local name = url:match("([^/]+)$")
+      local path = dir .. "/" .. name
+      if sha256_file(path) ~= expected then
+        os.remove(path)
+        local cmd = 'curl -f -L --output "' .. name .. '" "' .. url .. '"'
+        local errorlevel = run(dir, cmd)
+        if errorlevel ~= 0 then
+          os.remove(path)
+          file:close()
+          print("Download failed: " .. name .. " (" .. url .. ")")
+          return errorlevel
+        end
+        local actual = sha256_file(path)
+        if actual ~= expected then
+          os.remove(path)
+          file:close()
+          print("SHA-256 mismatch: " .. name
+            .. " (expected " .. expected .. ", got " .. tostring(actual) .. ")")
+          return 1
+        end
       end
     end
-    file:close()
-    return 0
   end
+  file:close()
+  return 0
 end
 function bundleunpack(sourcedirs, sources)
   errorlevel = download(currentdir, "lxgw-fetch.csv")
@@ -147,6 +187,57 @@ function bundleunpack(sourcedirs, sources)
 end
 function docinit_hook()
   cp(ctanreadme, unpackdir, currentdir)
+  return 0
+end
+local function read_spa(path)
+  local file = io.open(path, "r")
+  if not file then
+    return nil
+  end
+  local entries = {}
+  for line in file:lines() do
+    local name, value = line:match("^\\ctexspadef{([^}]+)}{(.*)}$")
+    if name then
+      entries[#entries + 1] = { name = name, value = value }
+    end
+  end
+  file:close()
+  return entries
+end
+function checkinit_hook()
+  local spadir = unpackdir .. "/spa-check"
+  local errorlevel = cleandir(spadir)
+  if errorlevel ~= 0 then
+    return errorlevel
+  end
+  local cmd = os_setenv .. " TEXINPUTS=" .. abspath(unpackdir) .. os_pathsep
+    .. os_concat .. " xetex -interaction=nonstopmode ctex-spa-make-lxgw"
+  errorlevel = run(spadir, cmd)
+  if errorlevel ~= 0 then
+    print("Spa generation failed")
+    return errorlevel
+  end
+  local reference = read_spa(unpackdir .. "/ctexspa-lxgw.def")
+  local generated = read_spa(spadir    .. "/ctexpunct-lxgw.spa")
+  if not reference or not generated then
+    print("Spa check failed: missing spa file")
+    return 1
+  end
+  if #reference ~= #generated then
+    print("Spa check failed: expected " .. #reference
+      .. " entries, got " .. #generated)
+    return 1
+  end
+  for i = 1, #reference do
+    if reference[i].name ~= generated[i].name
+      or reference[i].value ~= generated[i].value then
+      print("Spa check failed for " .. reference[i].name)
+      print("  expected: " .. reference[i].value)
+      print("  got:      " .. generated[i].value)
+      return 1
+    end
+  end
+  rmdir(spadir)
   return 0
 end
 function tex(file,dir,cmd)
