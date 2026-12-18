@@ -211,6 +211,8 @@ function checkinit_hook()
     return errorlevel
   end
   local cmd = os_setenv .. " TEXINPUTS=" .. abspath(unpackdir) .. os_pathsep
+    .. os_concat .. os_setenv .. " OPENTYPEFONTS="
+    .. abspath(unpackdir) .. os_pathsep
     .. os_concat .. " xetex -interaction=nonstopmode ctex-spa-make-lxgw"
   errorlevel = run(spadir, cmd)
   if errorlevel ~= 0 then
