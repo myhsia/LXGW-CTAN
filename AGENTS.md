@@ -28,7 +28,7 @@ copy them here; state only the exceptions this repository makes.
 | Path | What it is |
 | --- | --- |
 | `build.lua` | l3build config: module/version/license, download+hash verification, CTAN upload config, `checkinit_hook` spa check. |
-| `lxgw-fetch.csv` | Pinned upstream download URLs and SHA-256 hashes, `url,sha256` per line (`#` comments allowed). |
+| `lxgw-fetch.csv` | Pinned upstream download URLs and SHA-256 hashes, `url,sha256[,target]` per line (`#` comments allowed); `target` installs an asset under a stable local filename. |
 | `lxgw.dtx` | Single source for documentation, `ctex-fontset-lxgw.def`, `ctex-zhmap-lxgw.tex`, `ctex-spa-make-lxgw.tex`, `ctexspa-lxgw.def`, README block, and spa data. |
 | `lxgw.ins` | DocStrip installer; generates the derived files from `lxgw.dtx`. |
 | `README.md` | Generated from the `readme` block of `lxgw.dtx` by `lxgw.ins`; keep in sync. |
@@ -44,6 +44,10 @@ copy them here; state only the exceptions this repository makes.
   tag and paired with the SHA-256 of the downloaded artifact (the Zhuque row
   hashes the zip).  Updating a font means editing the tag, URL, hash, and then
   regenerating `ctexspa-lxgw.def` if punctuation metrics changed.
+- A row's optional third field names the local file.  `LXGWNeoZhiSong.ttf` is
+  downloaded from upstream's `LXGWNeoZhiSongPlus.ttf` asset under that stable
+  filename; it is the full Extension A build.  Keep the upstream bytes and
+  hash unchanged rather than rewriting the TTF's internal name.
 - `download()` caches by hash: a file already present with the matching hash is
   reused; otherwise `curl -f -L` fetches it and the Lua `sha2` module
   verifies it, deleting the artifact on failure.  A 404 or hash mismatch must

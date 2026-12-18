@@ -48,6 +48,12 @@
       \group_end:
     \ENDTEST
   }
+  \BEGINTEST { Extension ~ A ~ in ~ \songti }
+    \group_begin:
+    \parindent = \c_zero_dim
+    \large \songti 䧿 \par
+    \group_end:
+  \ENDTEST
 \ExplSyntaxOff
 
 \END

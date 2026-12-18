@@ -25,6 +25,11 @@ upLaTeX they are used together with a synthetic bold, while under XeLaTeX and
 LuaLaTeX the bold shapes are generated with `AutoFakeBold` at the same strength
 as `xeCJK`'s default.
 
+The bundled `LXGWNeoZhiSong.ttf` is built from upstream's
+`LXGWNeoZhiSongPlus.ttf` release, which supplements Neo ZhiSong with complete
+CJK Unified Ideographs Extension A coverage (for example `䧿`, U+49FF).  It
+keeps the historical filename expected by the TeX configurations.
+
 Issues
 ------
 

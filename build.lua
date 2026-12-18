@@ -86,7 +86,7 @@ function download(dir, filelist)
   for line in file:lines() do
     line = line:gsub("^%s+", ""):gsub("%s+$", "")
     if line ~= "" and not line:match("^#") then
-      local url, expected = line:match("^([^,]+),([^,]+)$")
+      local url, expected, target = line:match("^([^,]+),([^,]+),?([^,]*)$")
       if not url then
         file:close()
         print("Invalid download list line: " .. line)
@@ -94,7 +94,13 @@ function download(dir, filelist)
       end
       url = url:gsub("%s+", "")
       expected = expected:gsub("%s+", ""):lower()
-      local name = url:match("([^/]+)$")
+      if target then
+        target = target:gsub("%s+", "")
+        if target == "" then
+          target = nil
+        end
+      end
+      local name = target or url:match("([^/]+)$")
       local path = dir .. "/" .. name
       if sha256_file(path) ~= expected then
         os.remove(path)

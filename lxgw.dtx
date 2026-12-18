@@ -76,6 +76,11 @@ upLaTeX they are used together with a synthetic bold, while under XeLaTeX and
 LuaLaTeX the bold shapes are generated with `AutoFakeBold` at the same strength
 as `xeCJK`'s default.
 
+The bundled `LXGWNeoZhiSong.ttf` is built from upstream's
+`LXGWNeoZhiSongPlus.ttf` release, which supplements Neo ZhiSong with complete
+CJK Unified Ideographs Extension A coverage (for example `䧿`, U+49FF).  It
+keeps the historical filename expected by the TeX configurations.
+
 Issues
 ------
 
@@ -312,6 +317,8 @@ The Current Designer of this font family is **LXGW** and **TrionesType**.
 % \file{LXGWWenKaiGBLite-Regular.ttf}, \file{LXGWZhenKaiSlabGB-Regular.ttf}
 %   \end{syntax}
 % \end{function}
+% The bundled \file{LXGWNeoZhiSong.ttf} is the full Extension~A build, taken
+% from upstream's \file{LXGWNeoZhiSongPlus.ttf} release.
 % This user-friendly interface is implemented in
 % \ref{subsec:fontset}, \ref{subsec:spa}, and~\ref{subsec:zhmap}.
 %
@@ -322,7 +329,7 @@ The Current Designer of this font family is **LXGW** and **TrionesType**.
 % \iffalse
 %<*fetch>
 % \fi
-https://github.com/lxgw/LxgwNeoZhiSong/releases/latest/download/LXGWNeoZhiSong.ttf
+https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v1.067/LXGWNeoZhiSongPlus.ttf
 % \iffalse
 %</fetch>
 % \fi

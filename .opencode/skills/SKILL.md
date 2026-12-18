@@ -28,7 +28,7 @@ The package bundles seven upstream TTF/OTF fonts:
 
 | Family | Regular | Bold | License |
 | --- | --- | --- | --- |
-| `\songti` | `LXGWNeoZhiSong.ttf` | `LXGWNeoZhiSongScreen.ttf` | IPA 1.0 |
+| `\songti` | `LXGWNeoZhiSong.ttf` (upstream Plus) | `LXGWNeoZhiSongScreen.ttf` | IPA 1.0 |
 | `\heiti` | `LXGWNeoXiHei.ttf` | `LXGWNeoXiHeiScreen.ttf` | IPA 1.0 |
 | `\fangsong` | `LXGWZhuqueFangsong-Regular.ttf` | (AutoFakeBold) | OFL 1.1 |
 | `\kaishu` | `LXGWWenKaiGBLite-Regular.ttf` | `LXGWZhenKaiSlabGB-Regular.ttf` | OFL 1.1 |
@@ -36,12 +36,15 @@ The package bundles seven upstream TTF/OTF fonts:
 `lxgw.dtx` holds both the documented source and the DocStrip blocks
 (`fontset`, `makespa`, `lxgw-spa`, `zhmap-lxgw`, `readme`).  `build.lua`
 implements the l3build hooks; `lxgw.ins` generates the derived files.
+The regular Songti file `LXGWNeoZhiSong.ttf` is the upstream
+`LXGWNeoZhiSongPlus.ttf` build (complete Extension A coverage), kept under its
+stable TeX filename by the optional target field of `lxgw-fetch.csv`.
 
 ## Current work
 
-- **Pinned downloads**: `lxgw-fetch.csv` rows are `url,sha256`; `build.lua`
-  `download()` uses `curl -f -L --output`, checks hashes with Lua's
-  `sha2` (works on Linux/macOS/Windows), removes failures, and reuses an
+- **Pinned downloads**: `lxgw-fetch.csv` rows are `url,sha256[,target]`;
+  `build.lua` `download()` uses `curl -f -L --output`, checks hashes with
+  Lua's `sha2` (works on Linux/macOS/Windows), removes failures, and reuses an
   already-matching local file.  Pinned versions currently: NeoZhiSong
   `v1.067`, NeoXiHei `v1.305`, Screen `26.08.21`, WenKai GB Lite `v1.530`,
   ZhenKai `v0.827`, Zhuque `v0.212`.
